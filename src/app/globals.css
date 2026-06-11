@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Brand scale (Medical Teal) ─── */
+@theme {
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+  --color-brand-950: #042f2e;
+}
+
+/* ─── Semantic tokens (shadcn-compatible) ─── */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* ─── Brand roles (single source of truth) ─── */
+  --brand-primary: #0d9488; /* Medical Teal */
+  --brand-primary-dark: #0f766e; /* Hover / Active */
+  --brand-primary-light: #14b8a6; /* Accent */
+  --brand-secondary: #0891b2; /* Medical Cyan */
+  --brand-success: #059669; /* Health Green */
+  --brand-background-tint: #f0fdfa; /* Soft Teal */
+
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+
+  /* Semantic tokens mapped from brand roles */
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+
+  --secondary: #ecfeff;
+  --secondary-foreground: #0e7490;
+
+  --muted: var(--brand-background-tint);
+  --muted-foreground: #64748b;
+
+  --accent: #ccfbf1;
+  --accent-foreground: var(--brand-primary-dark);
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --success: var(--brand-success);
+  --success-foreground: #ffffff;
+
+  --warning: #d97706;
+  --warning-foreground: #ffffff;
+
+  --info: #0284c7;
+  --info-foreground: #ffffff;
+
+  --border: #ccfbf1;
+  --input: #99f6e4;
+  --ring: var(--brand-primary);
+
+  --radius: 0.625rem;
+
+  --brand-gradient: linear-gradient(
+    135deg,
+    var(--brand-primary) 0%,
+    var(--brand-secondary) 100%
+  );
+}
+
+.dark {
+  --background: #042f2e;
+  --foreground: #f0fdfa;
+  --card: #134e4a;
+  --card-foreground: #f0fdfa;
+  --popover: #134e4a;
+  --popover-foreground: #f0fdfa;
+
+  --primary: #2dd4bf;
+  --primary-foreground: #042f2e;
+
+  --secondary: #115e59;
+  --secondary-foreground: #ccfbf1;
+
+  --muted: #115e59;
+  --muted-foreground: #99f6e4;
+
+  --accent: #0f766e;
+  --accent-foreground: #ccfbf1;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --success: #10b981;
+  --success-foreground: #042f2e;
+
+  --warning: #f59e0b;
+  --warning-foreground: #042f2e;
+
+  --info: #38bdf8;
+  --info-foreground: #042f2e;
+
+  --border: #115e59;
+  --input: #115e59;
+  --ring: #2dd4bf;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  .bg-brand-gradient {
+    background: var(--brand-gradient);
+  }
+
+  .text-brand-gradient {
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
