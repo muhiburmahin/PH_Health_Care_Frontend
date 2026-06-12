@@ -27,6 +27,7 @@ export type {
   Specialty,
   DoctorSchedule,
   DoctorListParams,
+  UpdateDoctorProfilePayload,
   Review,
   Gender as DoctorGender,
 } from "./doctor";

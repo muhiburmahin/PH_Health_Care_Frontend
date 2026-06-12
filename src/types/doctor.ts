@@ -15,6 +15,22 @@ export interface DoctorSchedule {
   startTime: string;
   endTime: string;
   isBooked?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface UpdateDoctorProfilePayload {
+  name?: string;
+  profilePhoto?: string;
+  contactNumber?: string;
+  address?: string;
+  bio?: string;
+  experience?: number;
+  gender?: Gender;
+  appointmentFee?: number;
+  qualification?: string;
+  currentWorkingPlace?: string;
+  designation?: string;
 }
 
 export interface Doctor {

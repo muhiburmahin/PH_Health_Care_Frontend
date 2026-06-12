@@ -39,6 +39,7 @@ export const DASHBOARD_ROUTES = {
     schedules: "/doctor/schedules",
     prescriptions: "/doctor/prescriptions",
     reviews: "/doctor/reviews",
+    profile: "/doctor/profile",
   },
   admin: {
     overview: "/admin",
@@ -72,6 +73,7 @@ export const DOCTOR_NAV: NavItem[] = [
   { label: "Schedules", href: DASHBOARD_ROUTES.doctor.schedules },
   { label: "Prescriptions", href: DASHBOARD_ROUTES.doctor.prescriptions },
   { label: "Reviews", href: DASHBOARD_ROUTES.doctor.reviews },
+  { label: "Profile", href: DASHBOARD_ROUTES.doctor.profile },
 ];
 
 export const ADMIN_NAV: NavItem[] = [

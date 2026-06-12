@@ -10,6 +10,7 @@ import { PageLoader } from "@/components/Layout/Loader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DASHBOARD_ROUTES } from "@/constants/routes";
+import { useAuth } from "@/hooks/useAuth";
 import { parseApiError } from "@/lib/api-error";
 import { videoCallService } from "@/services";
 import type { VideoCallToken } from "@/types";
@@ -19,6 +20,11 @@ interface VideoCallRoomProps {
 }
 
 export function VideoCallRoom({ appointmentId }: VideoCallRoomProps) {
+  const { user } = useAuth();
+  const appointmentsHref =
+    user?.role === "DOCTOR"
+      ? DASHBOARD_ROUTES.doctor.appointments
+      : DASHBOARD_ROUTES.patient.appointments;
   const [tokenData, setTokenData] = useState<VideoCallToken | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -116,9 +122,7 @@ export function VideoCallRoom({ appointmentId }: VideoCallRoomProps) {
         <ErrorState message={error} onRetry={loadToken} />
         <div className="text-center">
           <Button asChild variant="outline">
-            <Link href={DASHBOARD_ROUTES.patient.appointments}>
-              Back to appointments
-            </Link>
+            <Link href={appointmentsHref}>Back to appointments</Link>
           </Button>
         </div>
       </div>
@@ -137,9 +141,7 @@ export function VideoCallRoom({ appointmentId }: VideoCallRoomProps) {
           </p>
         </div>
         <Button asChild variant="outline">
-          <Link href={DASHBOARD_ROUTES.patient.appointments}>
-            Back to appointments
-          </Link>
+          <Link href={appointmentsHref}>Back to appointments</Link>
         </Button>
       </div>
 
