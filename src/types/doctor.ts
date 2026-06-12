@@ -71,6 +71,7 @@ export interface Doctor {
 }
 
 export interface DoctorListParams extends PaginationParams {
+  searchTerm?: string;
   specialty?: string;
   isAvailable?: boolean;
 }
@@ -85,5 +86,11 @@ export interface Review {
     id: string;
     name: string;
     profilePhoto?: string | null;
+  };
+  doctor?: {
+    id: string;
+    name: string;
+    profilePhoto?: string | null;
+    designation?: string;
   };
 }

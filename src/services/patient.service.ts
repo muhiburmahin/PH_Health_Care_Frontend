@@ -5,11 +5,32 @@ import type {
   HealthDataPayload,
   MedicalReport,
   PaginationParams,
+  PatientListItem,
   PatientProfile,
   UpdatePatientProfilePayload,
 } from "@/types";
 
 export const patientService = {
+  async getPatients(params?: PaginationParams & { searchTerm?: string }) {
+    const { data } = await api.get<ApiResponse<PatientListItem[]>>(
+      "/patients",
+      { params }
+    );
+    return data;
+  },
+
+  async getPatientById(id: string) {
+    const { data } = await api.get<ApiResponse<PatientProfile>>(
+      `/patients/${id}`
+    );
+    return data;
+  },
+
+  async deletePatient(id: string) {
+    const { data } = await api.delete<ApiResponse<null>>(`/patients/${id}`);
+    return data;
+  },
+
   async getMyProfile() {
     const { data } = await api.get<ApiResponse<PatientProfile>>(
       "/patients/me/profile"

@@ -33,6 +33,14 @@ export const appointmentService = {
     return data;
   },
 
+  async getAllAppointments(params?: AppointmentListParams) {
+    const { data } = await api.get<ApiResponse<Appointment[]>>(
+      "/appointments",
+      { params }
+    );
+    return data;
+  },
+
   async getAppointmentById(id: string) {
     const { data } = await api.get<ApiResponse<Appointment>>(
       `/appointments/${id}`

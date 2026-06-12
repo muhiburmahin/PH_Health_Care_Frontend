@@ -74,3 +74,15 @@ export type {
 export type { Notification, NotificationType } from "./notification";
 
 export type { VideoCallToken } from "./video";
+
+export type {
+  AdminDashboardStats,
+  PlatformUser,
+  PlatformUserListParams,
+  PatientListItem,
+  SpecialtyRecord,
+  CreateSpecialtyPayload,
+  UpdateSpecialtyPayload,
+  CreateDoctorByAdminPayload,
+  UpdateDoctorByAdminPayload,
+} from "./admin";

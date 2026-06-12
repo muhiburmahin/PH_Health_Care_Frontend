@@ -1,10 +1,12 @@
 import { api } from "@/lib/axios";
 import type {
   ApiResponse,
+  CreateDoctorByAdminPayload,
   Doctor,
   DoctorListParams,
   PaginationMeta,
   Review,
+  UpdateDoctorByAdminPayload,
   UpdateDoctorProfilePayload,
 } from "@/types";
 
@@ -39,6 +41,19 @@ export const doctorService = {
       "/doctors/me/availability",
       { isAvailable }
     );
+    return data;
+  },
+
+  async updateDoctor(id: string, payload: UpdateDoctorByAdminPayload) {
+    const { data } = await api.patch<ApiResponse<Doctor>>(
+      `/doctors/${id}`,
+      payload
+    );
+    return data;
+  },
+
+  async deleteDoctor(id: string) {
+    const { data } = await api.delete<ApiResponse<null>>(`/doctors/${id}`);
     return data;
   },
 

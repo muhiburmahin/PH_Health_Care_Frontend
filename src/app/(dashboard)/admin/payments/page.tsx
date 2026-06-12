@@ -1,7 +1,5 @@
-﻿export default function paymentsPage() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-brand-50">
-      <p className="text-muted-foreground">paymentsPage — coming soon</p>
-    </main>
-  );
+﻿import { AdminPaymentsList } from "@/components/admin";
+
+export default function AdminPaymentsPage() {
+  return <AdminPaymentsList />;
 }

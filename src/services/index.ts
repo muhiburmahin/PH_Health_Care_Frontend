@@ -1,4 +1,6 @@
+export { adminService } from "./admin.service";
 export { authService } from "./auth.service";
+export { specialtyService } from "./specialty.service";
 export { userService } from "./user.service";
 export { doctorService } from "./doctor.service";
 export { scheduleService } from "./schedule.service";

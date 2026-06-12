@@ -1,5 +1,10 @@
 import { api } from "@/lib/axios";
-import type { ApiResponse, AuthUser } from "@/types";
+import type {
+  ApiResponse,
+  AuthUser,
+  CreateDoctorByAdminPayload,
+  Doctor,
+} from "@/types";
 
 export const userService = {
   async getMe() {
@@ -36,6 +41,14 @@ export const userService = {
 
   async deleteAccount() {
     const { data } = await api.delete<ApiResponse<null>>("/users/me");
+    return data;
+  },
+
+  async createDoctor(payload: CreateDoctorByAdminPayload) {
+    const { data } = await api.post<ApiResponse<Doctor>>(
+      "/users/doctors",
+      payload
+    );
     return data;
   },
 };
