@@ -1,7 +1,14 @@
-﻿export default function DoctorDetailPage() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-brand-50">
-      <p className="text-muted-foreground">Doctor detail — coming soon</p>
-    </main>
-  );
+﻿"use client";
+
+import { use } from "react";
+
+import { DoctorDetailView } from "@/components/doctors";
+
+export default function DoctorDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = use(params);
+  return <DoctorDetailView doctorId={id} />;
 }

@@ -1,7 +1,12 @@
-﻿export default function loginPage() {
+﻿import { Suspense } from "react";
+
+import { LoginForm } from "@/components/auth";
+import { PageLoader } from "@/components/Layout/Loader";
+
+export default function LoginPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-brand-50">
-      <p className="text-muted-foreground">loginPage — coming soon</p>
-    </main>
+    <Suspense fallback={<PageLoader text="Loading..." />}>
+      <LoginForm />
+    </Suspense>
   );
 }

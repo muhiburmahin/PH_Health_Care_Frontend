@@ -1,7 +1,12 @@
-﻿export default function doctorsPage() {
+﻿import { Suspense } from "react";
+
+import { DoctorsList } from "@/components/doctors";
+import { PageLoader } from "@/components/Layout/Loader";
+
+export default function DoctorsPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-brand-50">
-      <p className="text-muted-foreground">doctorsPage — coming soon</p>
-    </main>
+    <Suspense fallback={<PageLoader text="Loading doctors..." />}>
+      <DoctorsList />
+    </Suspense>
   );
 }

@@ -1,7 +1,5 @@
-﻿export default function specialtiesPage() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-brand-50">
-      <p className="text-muted-foreground">specialtiesPage — coming soon</p>
-    </main>
-  );
+﻿import { SpecialtiesGrid } from "@/components/doctors";
+
+export default function SpecialtiesPage() {
+  return <SpecialtiesGrid />;
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { Providers } from "@/components/shared/Providers";
+import { Providers } from "@/components/Layout/Providers";
 import "./globals.css";
 
 const inter = Inter({

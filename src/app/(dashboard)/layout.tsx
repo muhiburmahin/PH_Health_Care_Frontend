@@ -1,7 +1,9 @@
-export default function DashboardLayout({
+import { DashboardLayout } from "@/components/Layout/DashboardLayout";
+
+export default function DashboardGroupLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <div className="min-h-screen bg-background">{children}</div>;
+  return <DashboardLayout>{children}</DashboardLayout>;
 }
