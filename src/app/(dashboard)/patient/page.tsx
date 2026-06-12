@@ -1,7 +1,5 @@
-﻿export default function patientPage() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-brand-50">
-      <p className="text-muted-foreground">patientPage — coming soon</p>
-    </main>
-  );
+﻿import { PatientOverview } from "@/components/patient";
+
+export default function PatientDashboardPage() {
+  return <PatientOverview />;
 }

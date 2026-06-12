@@ -15,12 +15,12 @@ export interface AuthUser {
   lastLoginAt?: string | null;
   createdAt?: string;
   updatedAt?: string;
-  patient?: PatientProfile | null;
+  patient?: AuthPatientProfile | null;
   doctor?: DoctorProfile | null;
   admin?: AdminProfile | null;
 }
 
-export interface PatientProfile {
+export interface AuthPatientProfile {
   id: string;
   profilePhoto?: string | null;
   contactNumber?: string | null;

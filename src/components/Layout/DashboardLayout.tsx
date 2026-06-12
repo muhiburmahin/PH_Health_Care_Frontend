@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Bell, LogOut, Menu, X } from "lucide-react";
+import { LogOut, Menu, X } from "lucide-react";
+
+import { NotificationsBell } from "@/components/patient/NotificationsBell";
 
 import { Sidebar } from "@/components/Layout/Sidebar";
 import { Button } from "@/components/ui/button";
@@ -82,9 +84,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
           </div>
 
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" aria-label="Notifications">
-              <Bell className="h-4 w-4" />
-            </Button>
+            <NotificationsBell />
             {isAuthenticated && layoutUser ? (
               <div className="flex items-center gap-2">
                 <div className="hidden text-right sm:block">

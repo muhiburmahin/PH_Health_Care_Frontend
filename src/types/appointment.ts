@@ -71,7 +71,7 @@ export interface UpdateAppointmentStatusPayload {
 }
 
 export interface CancelAppointmentPayload {
-  cancelReason?: string;
+  cancelReason: string;
 }
 
 export interface AppointmentListParams extends PaginationParams {

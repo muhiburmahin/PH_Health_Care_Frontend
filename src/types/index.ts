@@ -8,7 +8,7 @@ export type {
 
 export type {
   AuthUser,
-  PatientProfile,
+  AuthPatientProfile,
   DoctorProfile,
   AdminProfile,
   UserStatus,
@@ -46,7 +46,7 @@ export type {
 } from "./appointment";
 
 export type {
-  Patient,
+  PatientProfile,
   PatientHealthData,
   MedicalReport,
   ReportType,
@@ -54,4 +54,22 @@ export type {
   Gender,
   UpdatePatientProfilePayload,
   HealthDataPayload,
+  CreateMedicalReportPayload,
 } from "./patient";
+
+export type {
+  Prescription,
+  PrescriptionStatus,
+  Medicine,
+  PrescriptionListParams,
+} from "./prescription";
+
+export type {
+  Payment,
+  StripeCheckoutResponse,
+  SslcommerzSessionResponse,
+} from "./payment";
+
+export type { Notification, NotificationType } from "./notification";
+
+export type { VideoCallToken } from "./video";
